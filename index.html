@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل دخول — محاكاة</title>
+<style>
+  body {
+    background: #0b1220;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    height: 100vh;
+    align-items: center;
+    justify-content: center;
+    direction: rtl;
+  }
+  .card {
+    background: #0f1724;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+  input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #081018;
+    color: white;
+    text-align: center;
+    font-size: 15px;
+  }
+  button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #22c1b3;
+    border: none;
+    border-radius: 6px;
+    color: #042023;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  p {
+    margin-top: 15px;
+    min-height: 25px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h2>تسجيل دخول (محاكاة)</h2>
+    <input id="pass" type="password" placeholder="أدخل كلمة المرور">
+    <br>
+    <button id="login">تسجيل دخول</button>
+    <p id="msg">لديك 3 محاولات.</p>
+  </div>
+
+<script>
+  const CORRECT = "32103";
+  let attempts = 3;
+
+  const pass = document.getElementById("pass");
+  const btn = document.getElementById("login");
+  const msg = document.getElementById("msg");
+
+  btn.addEventListener("click", function() {
+    const value = pass.value.trim();
+
+    if (!value) {
+      msg.textContent = "الرجاء إدخال كلمة المرور";
+      msg.style.color = "#ffbdbd";
+      return;
+    }
+
+    if (value === CORRECT) {
+      msg.style.color = "#7fffd4";
+      msg.textContent = "تم تسجيل الدخول بنجاح ";
+      pass.disabled = true;
+      btn.disabled = true;
+    } else {
+      attempts--;
+      msg.style.color = "#ffbdbd";
+      if (attempts > 0) {
+        msg.textContent = "كلمة المرور غير صحيحة. تبقى " + attempts + " محاولات.";
+      } else {
+        msg.textContent = "تم قفل الحساب لأسباب أمنية.";
+        pass.disabled = true;
+        btn.disabled = true;
+      }
+    }
+  });
+
+  pass.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") btn.click();
+  });
+</script>
+</body>
+</html>
